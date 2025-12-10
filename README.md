@@ -1,8 +1,6 @@
 # i-hamiti-vanhoutte
 
-Vous devez modifier ce fichier afin qu'il soit un point d'entrée vers vos procédures.
+Procédures à suivre :
 
-Il suffit de mettre des liens vers les fichiers markdown de vos procédure
-
-- [Procédure 1](procedure1.md)
-   
+- [Procédure de connexion à la machine de virtualisation](connexion_machine_virtu_procedure.md)
+- [Procédure de création et configuration de la machine virtuelle `matrix`](connexion_machine_virtu_procedure.md)
