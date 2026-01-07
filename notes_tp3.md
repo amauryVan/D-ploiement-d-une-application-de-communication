@@ -91,11 +91,11 @@ Modifier cette ligne :
 ...
 ```
 
-par ça :
+par ça (rajouter son adresse IP) :
 
 ```
 ...
-    bind_addresses : ['::1', '127.0.0.1', , '10.42.0.0']
+    bind_addresses : ['::1', '127.0.0.1', , '10.42.xx.1']
 ...
 ```
 
@@ -142,5 +142,3 @@ ensuite reboot le serveur :
 ```bash
 user@vm $ sudo systemctl restart matrix-synapse
 ```
-
-# TODO: ca fonctionne pas faut régler ça
