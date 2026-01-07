@@ -135,8 +135,6 @@ database:
     password: <pass>
     dbname: <db>
     host: <host>
-    cp_min: 5
-    cp_max: 10
 ```
 
 ensuite reboot le serveur :
