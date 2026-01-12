@@ -83,9 +83,6 @@ user@vm$ sudo systemctl restart matrix-synapse
 
 
 
-
-
-
 [→ Prochaine procédure : Ajouter des utilisateurs à son serveur Synapse](ajout_utilisateurs.md)
 
 [← Procédure précédente : Mise en place de l'accès à la VM en HTTP](configuration_acces_http.md)
