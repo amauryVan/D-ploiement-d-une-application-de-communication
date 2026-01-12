@@ -33,3 +33,7 @@ LocalForward 0.0.0.0:8080 127.0.0.1:8080
 ```
 
 Il est maintenant possible d'accéder à votre instance Element en tapant l'adresse `http://localhost:8080`.
+
+[→ Prochaine procédure : Création et configuration d'un reverse proxy](setup_reverse_proxy.md)
+
+[← Procédure précédente : Ajouter des utilisateurs à son serveur Synapse](installation_synapse/ajout_utilisateurs.md)
