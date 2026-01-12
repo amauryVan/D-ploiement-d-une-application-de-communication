@@ -17,7 +17,7 @@ login@phys $ ssh -X dattier.iutinfo.fr
 >
 > Si la clé est authentique, répondez `yes`, répondez `no` sinon.
 
-### Créer une paire de clé pour simplifier la connexion à la machine (Optionnel)
+## Créer une paire de clé pour simplifier la connexion à la machine (Optionnel)
 
 Il faut d'abord créer une clé à l'aide de la commande suivante :
 
@@ -29,4 +29,24 @@ Ensuite, il faut transmettre la clé publique à la machine de virtualisation à
 
 ```bash
 login@phys $ ssh-copy-id dattier.iutinfo.fr
+```
+
+## Créer un alias de connexion SSH
+
+Il est possible de créer des alias de connexion SSH afin de simplifier la connexion SSH à votre machine de virtualisation.
+
+Ajoutez au fichier `~/.ssh/config` les lignes suivantes :
+
+```
+Host virt
+    HostName dattier.iutinfo.fr
+    User edi.hamiti.etu
+    ForwardAgent yes
+```
+
+
+Il est maintenant possible de vous connecter à la machine de virtualisation en utilisant cette commande :
+
+```bash
+login@phys$ ssh virt
 ```

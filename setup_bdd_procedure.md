@@ -1,14 +1,20 @@
 # Installation et configuration basique d'un serveur de base de données
 
+## Création d'une machine virtuelle
+
+Veuillez suivre la procédure de création d'une machine virtuelle en choisissant, pour le nom de la machine virtuelle, `matrix` et `10.42.xx.1` comme adresse IP et ensuite connectez vous à cette machine virtuelle.
+
+## Installation de PostgreSQL
+
+
 Utilisez la commande suivante pour installer postgresql
 
 ```bash
-sudo apt-get install postgresql
+user@vm$ sudo apt-get install postgresql
 ```
 
 > [!NOTE]
-> Il faut avoir ajouté l'utilisateur dans le groupe `sudo` pour pouvoir exeuter cette commande. Voir [la procédure 1](procedure1.md)
-
+> Il faut avoir ajouté l'utilisateur dans le groupe `sudo` pour pouvoir exeuter cette commande. Voir [la procédure de création d'une machine virtuelle](creation_vm_procedure.md)
 
 Vérifiez ensuite que le service est bien activé et qu'il est démarré à l'aide de la commande suivante : 
 
