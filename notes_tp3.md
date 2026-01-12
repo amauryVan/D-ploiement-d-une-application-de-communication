@@ -125,7 +125,7 @@ ensuite créez une nouvelle base de donnée avec le bon propriétaire
 user@vm $ sudo -u postgres createdb --encoding=UTF8 --locale=C --template=template0 --owner=synapse_user synapse
 ```
 
-enSUITE, modifiza la section `database` du fichier de config de matrix :
+Ensuite, modifiez la section `database` du fichier de config de matrix :
 
 ```
 database:
@@ -137,8 +137,36 @@ database:
     host: <host>
 ```
 
-ensuite reboot le serveur :
+# Création d'utilisateur
+
+## Setup de la clé partagée d'enregistrement
+
+Notre serveur n'accepte pas encore les inscriptions des utilisateurs, pour créer des nouveaux utilisateurs, il faut donc d'abord spécifier une clé d'enregistrement.
+
+Ajoutez la ligne suivante à votre fichier de configuration synapse (`/etc/matric-synapse/homeserver.yaml`) en remplacant `[votre_secret_ici]` par une chaine de caractère que vous devez garder secret  :
+
+```
+registration_shared_secret: [votre_secret_ici]
+```
+
+Il est maintenant possible d'utiliser la commande `register_new_matrix_user` pour enregistrer un nouvel utilisateur en remplacant `username` et `PASSWORD` par ce que vous voulez (en précisant ou non si on veut qu'il soit admin quand c'est demandé) :
+
+```bash
+user@matrix $ sudo register_new_matrix_user -c /etc/matrix-synapse/homeserver.yaml -u "username" -p "PASSWORD"
+```
+
+N'oubliez pas de redémarrer le serveur :
 
 ```bash
 user@vm $ sudo systemctl restart matrix-synapse
+```
+
+
+## Activation de l'enregistrement des utilisateurs
+
+rajouter ces deux lignes à la fin du fichier homeserver.yaml:
+
+```yaml
+enable_registration: true
+enable_registration_without_verification: true
 ```
