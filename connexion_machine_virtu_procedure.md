@@ -50,3 +50,7 @@ Il est maintenant possible de vous connecter à la machine de virtualisation en 
 ```bash
 login@phys$ ssh virt
 ```
+
+[→ Prochaine procédure : Création et configuration du serveur de base de données pour Synapse](setup_bdd_procedure.md)
+
+[← Retour au README](README.md)

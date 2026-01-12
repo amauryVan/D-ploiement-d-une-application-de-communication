@@ -1,11 +1,10 @@
-# Installation et configuration basique d'un serveur de base de données
+# Installation et configuration basique du serveur de base de données pour Synapse
 
 ## Création d'une machine virtuelle
 
-Veuillez suivre la procédure de création d'une machine virtuelle en choisissant, pour le nom de la machine virtuelle, `matrix` et `10.42.xx.1` comme adresse IP et ensuite connectez vous à cette machine virtuelle.
+Veuillez suivre [la procédure de création d'une machine virtuelle](creation_vm_procedure.md) et connectez vous à cette machine virtuelle.
 
 ## Installation de PostgreSQL
-
 
 Utilisez la commande suivante pour installer postgresql
 
@@ -32,12 +31,13 @@ systemctl status postgresql
 > user@vm$ systemctl start postgresql
 > ```
 
+## Création d'un utilisateur et d'une base de donnée pour Matrix
 
-Il est ensuite nécessaire de créer un utilisateur avec son mot de passe. La commande suivante demandera un nom d'utilisateur et un mot de passe :
+Il est ensuite nécessaire de créer un utilisateur avec son mot de passe. La commande suivante demandera un mot de passe, précisez `synapse` :
 
 ```bash
-sudo -u postgres createuser -P -s -e <nom-utilisateur>
-Enter password for new role: <mot-de-passe>
+user@vm $ sudo -u postgres createuser --pwprompt synapse_user
+Enter password for new role: synapse
 Enter it again: <mot-de-passe>
 ...
 ```
@@ -45,5 +45,10 @@ Enter it again: <mot-de-passe>
 Ensuite, créez une base de données en précisant le propriétaire voulu avec la commande suivante : 
 
 ```bash
-sudo -u postgres createdb -O <nom-du-proprietaire> <nom-de-la-base>
+user@vm $ sudo -u postgres createdb --encoding=UTF8 --locale=C --template=template0 --owner=synapse_user synapse
 ```
+
+
+[→ Prochaine procédure : Création et configuration du serveur Synapse](setup_synapse_procedure.md)
+
+[← Procédure précédente : Connexion à la machine de virtualisation](README.md)
