@@ -10,5 +10,6 @@ Cette SAE consiste à la mise en production de deux applications web, implément
 Procédures à suivre :
 
 - [Procédure de connexion à la machine de virtualisation](procedures/connexion_machine_virtu_procedure.md)
-- [Procédure de création et configuration de la machine virtuelle `matrix`](procedures/setup_matrix_procedure.md)
-- [Installation et configuration basique d'un serveur de base de données](procedures/setup_bdd_procedure.md)
+- [Création et configuration du serveur de base de données pour Synapse](procedures/setup_bdd_procedure.md)
+- [Mise en place de l'accès à la VM en HTTP](procedures/installation_synapse/configuration_acces_http.md)
+- 
