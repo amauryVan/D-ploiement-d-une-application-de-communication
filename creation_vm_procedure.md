@@ -1,7 +1,7 @@
 # Créer une machine virtuelle sur la machine de virtualisation
 
 > [!IMPORTANT]
-> 
+>
 > Pour suivre cette procédure, il est nécessaire d'être connecté sur la machine de virtualisation. Suivez [cette procédure](connexion_machine_virtu_procedure.md) si ce n'est pas le cas.
 
 ## Créer la machine virtuelle
@@ -15,7 +15,7 @@ login@virt$ vmiut creer <nom-machine>
 > [!NOTE]
 > Il est possible d'afficher la liste des machines virtuelles créés avec la commande suivante :
 > ```bash
-> $ vmiut lister
+> vmiut lister
 > ``` 
 > output (exemple):
 > ```bash
@@ -32,15 +32,15 @@ login@virt$ vmiut demarrer <nom-machine>
 
 > [!NOTE]
 > Vous pouvez arrêter une machine avec la commande suivante :
-> 
+>
 > ```bash
-> $ vmiut arreter <nom-machine>
+> vmiut arreter <nom-machine>
 > ```
-> 
+>
 > Vous pouvez supprimer une machine avec la commande suivante :
-> 
+>
 > ```bash
-> $ vmiut supprimer matrix
+> vmiut supprimer matrix
 > ```
 
 ## Configurer la machine virtuelle
@@ -59,7 +59,7 @@ Coupez l'interface réseau de la machine à l'aide de la commande suivante (remp
 root@vm$ ifdown enp0s3
 ```
 
-Modifier les fichiers `/etc/network/interfaces`et `etc/resolv.conf` (en remplacant `xx` et `yy` par l'adresse que nous voulons utiliser (veuillez utiliser [ce fichier](https://moodle.univ-lille.fr/pluginfile.php/2793265/mod_resource/content/6/attribution-ips.html) pour déterminer l'adresse à utiliser)) : 
+Modifier les fichiers `/etc/network/interfaces`et `etc/resolv.conf` (en remplacant `xx` et `yy` par l'adresse que nous voulons utiliser (veuillez utiliser [ce fichier](https://moodle.univ-lille.fr/pluginfile.php/2793265/mod_resource/content/6/attribution-ips.html) pour déterminer l'adresse à utiliser)) :
 
 `/etc/network/interfaces`
 ```
@@ -78,13 +78,13 @@ nameserver 10.42.0.1
 Il faut ensuite finir la configuration avec la commande suivante :
 
 ```bash
-$ ifup enp0s3
+ifup enp0s3
 ```
 
 Vérifiez que la configuration est réussie en redémarrant la machine et vérifiant si l'adresse IP est correcte à l'aide de la commande suivante : 
 
 ```bash
-$ ip a
+ip a
 ```
 
 ### Mettre à jour et installer des outils
@@ -92,18 +92,19 @@ $ ip a
 Après être passé en `root` à l'aide de la commande `su`, utilisez la commande suivante pour mettre à jour tout : 
 
 ```bash
-$ apt update && apt full-upgrade
+apt update && apt full-upgrade
 ```
 
-suivi par 
+suivi par
 
 ```bash
-$ reboot
+reboot
 ````
 
 > [!NOTE]
-> 
+>
 > Il est recommandé d'installer `vim`, `less`, `tree` et `rsync` grâce à cette commande 
+>
 > ```bash
 > $ apt-get install vim less tree rsync
 > ```
@@ -162,9 +163,16 @@ Host <alias>
     ForwardAgent yes
 ```
 
-
 Il est maintenant possible de vous connecter à cette machine virtuelle en utilisant cette commande :
 
 ```bash
 login@phys$ ssh <alias>
+```
+
+## Copie de la clé SSH
+
+Copier sa clé SSH sur la machine virtuelle rends la connexion en SSH plus simple. Utilisez la commande suivante pour le fair en remplacant `<alias>` par l'alias choisi plus tôt
+
+```bash
+login@phys$ ssh-sopy-id <alias>
 ```
