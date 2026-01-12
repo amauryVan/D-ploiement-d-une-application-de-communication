@@ -1,4 +1,4 @@
-# Installation et configuration basique du serveur de base de données pour Synapse
+# Installation et configuration du serveur de base de données pour Synapse
 
 ## Création d'une machine virtuelle
 
@@ -49,6 +49,6 @@ user@vm $ sudo -u postgres createdb --encoding=UTF8 --locale=C --template=templa
 ```
 
 
-[→ Prochaine procédure : Création et configuration du serveur Synapse](setup_synapse_procedure.md)
+[→ Prochaine procédure : Mise en place de l'accès à la VM en HTTP](installation_synapse/configuration_acces_http.md)
 
-[← Procédure précédente : Connexion à la machine de virtualisation](README.md)
+[← Procédure précédente : Connexion à la machine de virtualisation](connexion_machine_virtu_procedure.md)
