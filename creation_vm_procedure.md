@@ -110,10 +110,14 @@ $ reboot
 
 ### Ajout d'un nom de domaine
 
-Pour ajouter un nom de domaine à votre VM, utilisez la commande suivante :
+Pour ajouter un nom de domaine à votre VM, utilisez les commandes suivantes :
 
 ```bash
 root@vm$ hostname -b <nom-de-domaine>
+```
+
+```bash
+login@vm$ hostnamectl set-hostname matrix
 ```
 
 Ensuite, modifiez le fichier `/etc/hosts` en remplacant la ligne suivante
