@@ -170,3 +170,12 @@ rajouter ces deux lignes à la fin du fichier homeserver.yaml:
 enable_registration: true
 enable_registration_without_verification: true
 ```
+
+
+# Reverse proxy
+
+on choisi nginx
+
+## installation du reverse proxy
+
+blablabla
