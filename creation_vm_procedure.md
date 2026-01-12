@@ -139,7 +139,7 @@ root@vm$ reboot
 La commande suivante ajoute `<user>` dans le groupe sudo :
 
 ```bash
-root@vm$ sudo usermod -aG sudo <user>
+root@vm$ usermod -aG sudo <user>
 ```
 
 Ensuite, `user` peut utiliser la commande `sudo` pour exécuter des commandes en tant que super utilisateur.
