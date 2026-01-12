@@ -117,7 +117,7 @@ root@vm$ hostname -b <nom-de-domaine>
 ```
 
 ```bash
-login@vm$ hostnamectl set-hostname matrix
+login@vm$ hostnamectl set-hostname <nom-de-domaine>
 ```
 
 Ensuite, modifiez le fichier `/etc/hosts` en remplacant la ligne suivante
