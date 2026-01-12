@@ -1,6 +1,6 @@
 # Connexion à la machine de virtualisation
 
-On peut se connecter à la machine de virtualisation à l'aide de la commande suivante :
+Pour se connecter à la machine de virtualisation il faut utiliser cette commande :
 
 ```bash
 login@phys $ ssh -X dattier.iutinfo.fr
@@ -43,7 +43,6 @@ Host virt
     User edi.hamiti.etu
     ForwardAgent yes
 ```
-
 
 Il est maintenant possible de vous connecter à la machine de virtualisation en utilisant cette commande :
 

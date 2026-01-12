@@ -1,7 +1,7 @@
 # Mise en place de l'accès à la VM en HTTP
 
 Par défaut, il n'est pas possible d'accéder d'accéder aux services installés sur la machine virtuelle depuis la machine physique car la machine virtuelle fait partie d'un réseau privé interne au réseaux de virtualisation. Notre machine physique est sur un autre réseau et ne possède pas de route pour atteindre le réseau de la machine virtuelle.
-Durant cette procédure, nous allons mettre en place un service ainsi qu'on tunnel SSH pour y accéder depuis notre machine physique.
+Durant cette procédure, nous allons mettre en place un service ainsi qu'un tunnel SSH pour y accéder depuis notre machine physique.
 
 ## Installation d'un premier service
 
@@ -12,7 +12,7 @@ user@vm $ sudo apt update
 user@vm $ sudo apt install nginx
 ```
 
-Vérifiez maintenant que `nginx` est installé :
+Vérifiez maintenant que `nginx` est installé et allumé :
 
 ```bash
 user@matrix $ sudo systemctl status nginx
@@ -26,7 +26,7 @@ user@matrix $ sudo systemctl start nginx
 
 Il est maintenant possible de tester l'installation en utilisant curl :
 
-Installez `curl` avec la commande suivante : 
+Installez `curl` avec la commande suivante :
 
 ```bash
 user@vm $ sudo apt install curl

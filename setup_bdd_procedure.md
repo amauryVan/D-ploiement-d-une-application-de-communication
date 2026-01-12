@@ -38,16 +38,15 @@ Il est ensuite nécessaire de créer un utilisateur avec son mot de passe. La co
 ```bash
 user@vm $ sudo -u postgres createuser --pwprompt synapse_user
 Enter password for new role: synapse
-Enter it again: <mot-de-passe>
+Enter it again: synapse
 ...
 ```
 
-Ensuite, créez une base de données en précisant le propriétaire voulu avec la commande suivante : 
+Ensuite, créez une base de données en précisant le propriétaire voulu avec la commande suivante :
 
 ```bash
 user@vm $ sudo -u postgres createdb --encoding=UTF8 --locale=C --template=template0 --owner=synapse_user synapse
 ```
-
 
 [→ Prochaine procédure : Mise en place de l'accès à la VM en HTTP](installation_synapse/configuration_acces_http.md)
 
